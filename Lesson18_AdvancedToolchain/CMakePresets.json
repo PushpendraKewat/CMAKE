@@ -1,0 +1,36 @@
+{
+    "version": 6,
+
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 25,
+        "patch": 0
+    },
+
+    "configurePresets": [
+        {
+            "name": "debug",
+            "displayName": "MSVC Debug Build",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/debug",
+
+            "toolchainFile": "${sourceDir}/toolchains/msvc-toolchain.cmake",
+
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_CXX_STANDARD": "23"
+            },
+
+            "environment": {
+                "APP_MODE": "development"
+            }
+        }
+    ],
+
+    "buildPresets": [
+        {
+            "name": "debug-build",
+            "configurePreset": "debug"
+        }
+    ]
+}

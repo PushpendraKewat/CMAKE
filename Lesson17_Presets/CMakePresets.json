@@ -1,3 +1,4 @@
+
 {
     "version": 6,
     "cmakeMinimumRequired": {
@@ -5,35 +6,60 @@
         "minor": 25,
         "patch": 0
     },
+
     "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "generator": "Ninja"
+        },
+        {
+            "name": "warnings",
+            "hidden": true,
+            "cacheVariables": {
+                "CMAKE_CXX_FLAGS": "/W4"
+            }
+        },
         {
             "name": "debug",
             "displayName": "Debug Build",
-            "generator": "Ninja",
+            "inherits": ["base", "warnings"],
             "binaryDir": "${sourceDir}/build/debug",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Debug"
+            },
+            "environment": {
+            "APP_MODE": "development"
             }
         },
-        
         {
             "name": "release",
             "displayName": "Release Build",
-            "generator": "Ninja",
+            "inherits": ["base", "warnings"],
             "binaryDir": "${sourceDir}/build/release",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release"
+            },
+            "environment": {
+            "APP_MODE": "production"
             }
         }
     ],
-        "buildPresets": [
-        {
-            "name": "debug-build",
-            "configurePreset": "debug"
-        },
-        {
-            "name": "release-build",
-            "configurePreset": "release"
+
+    "buildPresets": [
+    {
+        "name": "debug-build",
+        "configurePreset": "debug",
+        "environment": {
+            "BUILD_MODE": "debug"
         }
-    ]
+    },
+    {
+        "name": "release-build",
+        "configurePreset": "release",
+        "environment": {
+            "BUILD_MODE": "release"
+        }
+    }
+]
 }

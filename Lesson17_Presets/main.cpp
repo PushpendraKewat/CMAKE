@@ -1,13 +1,14 @@
+#include <cstdlib>
 #include <iostream>
 
 int main() {
-    std::cout << "Learning CMake Presets!\n";
+    const char* mode = std::getenv("APP_MODE");
 
-#ifdef NDEBUG
-    std::cout << "Build Type: Release\n";
-#else
-    std::cout << "Build Type: Debug\n";
-#endif
+    if (mode != nullptr) {
+        std::cout << "Application Mode: " << mode << '\n';
+    } else {
+        std::cout << "APP_MODE is not set\n";
+    }
 
     return 0;
 }
