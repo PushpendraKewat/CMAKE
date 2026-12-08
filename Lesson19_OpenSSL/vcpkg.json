@@ -1,0 +1,8 @@
+{
+    "name": "lesson19-openssl",
+    "version-string": "1.0.0",
+    "builtin-baseline": "5bf801a69decf3c2c39c24fcc332e2715351e306",
+    "dependencies": [
+        "openssl"
+    ]
+}
